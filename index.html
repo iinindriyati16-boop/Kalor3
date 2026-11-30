@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar Interaktif: Kalor dan Perpindahannya (Kelas 7 SMP) - Ibu Iin Indriyati</title>
+    <style>
+        /* =========================================================================
+           1. VARIABEL TEMA HANGAT KALOR & RESET DASAR (OFFLINE-READY)
+           ========================================================================= */
+        :root {
+            --heat-primary: #ea580c;      /* Oranye Kalor Utama */
+            --heat-dark: #9a3412;         /* Merah Bata Hangat */
+            --heat-light: #fff7ed;        /* Oranye Sangat Lembut */
+            --heat-border: #fed7aa;
+            --cool-primary: #0284c7;      /* Biru Sejuk Es/Air */
+            --cool-dark: #0369a1;
+            --cool-light: #f0f9ff;
+            --cool-border: #bae6fd;
+            --teal-accent: #0d9488;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --bg-page: #fffaf5;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-subtle: #e2e8f0;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 2px 10px rgba(154, 52, 18, 0.06);
+            --shadow-md: 0 8px 24px rgba(154, 52, 18, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 48%, #f0f9ff 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(120deg, #9a3412 0%, #ea580c 52%, #0284c7 100%);
+            color: #ffffff;
+            padding: 1.25rem 1rem;
+            box-shadow: 0 4px 20px rgba(154, 52, 18, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            flex-shrink: 0;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            padding: 0.15rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .teacher-credit {
+            font-size: 0.86rem;
+            margin-top: 0.25rem;
+            color: #ffedd5;
+        }
+
+        .teacher-credit strong {
+            background: #fef08a;
+            color: #7c2d12;
+            padding: 0.15rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            padding: 0.6rem 1rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #ffffff;
+            color: var(--heat-dark);
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            background: rgba(15, 23, 42, 0.24);
+            padding: 0.4rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #ffedd5;
+            padding: 0.65rem 0.75rem;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--heat-dark);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+        }
+
+        /* =========================================================================
+           3. LAYOUT KARTU, TIPOGRAFI & KOTAK RUMUS
+           ========================================================================= */
+        main {
+            flex: 1;
+            padding: 1.75rem 1rem 3rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .pill-heat { background: var(--heat-light); color: var(--heat-primary); border: 1px solid var(--heat-border); }
+        .pill-cool { background: var(--cool-light); color: var(--cool-primary); border: 1px solid var(--cool-border); }
+        .pill-teal { background: #f0fdfa; color: var(--teal-accent); border: 1px solid #99f6e4; }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.4rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .callout-heat {
+            background: var(--heat-light);
+            border: 1.5px solid var(--heat-border);
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+            color: #7c2d12;
+        }
+
+        .callout-cool {
+            background: var(--cool-light);
+            border: 1.5px solid var(--cool-border);
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+            color: #0c4a6e;
+        }
+
+        .formula-box {
+            background: #ffffff;
+            border: 2px dashed var(--heat-primary);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            text-align: center;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--heat-dark);
+            margin: 0.75rem 0;
+        }
+
+        .formula-box.cool-border {
+            border-color: var(--cool-primary);
+            color: var(--cool-dark);
+        }
+
+        .var-list {
+            list-style: none;
+            font-size: 0.84rem;
+            color: #334155;
+        }
+
+        .var-list li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* =========================================================================
+           4. GRAFIK PEMANASAN ES -> UAP INTERAKTIF (Q1 - Q5)
+           ========================================================================= */
+        .heating-curve-wrap {
+            background: linear-gradient(180deg, #f8fafc 0%, #fff7ed 100%);
+            border: 1.5px solid var(--heat-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .stage-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stage-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            padding: 0.5rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stage-btn:hover {
+            border-color: var(--heat-primary);
+            color: var(--heat-primary);
+        }
+
+        .stage-btn.active {
+            background: var(--heat-primary);
+            color: #ffffff;
+            border-color: var(--heat-primary);
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.3);
+        }
+
+        .stage-btn.cool-stage.active {
+            background: var(--cool-primary);
+            border-color: var(--cool-primary);
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+        }
+
+        .curve-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .svg-box {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 0.75rem;
+            border: 1px solid #334155;
+        }
+
+        .stage-detail-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.2rem;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =========================================================================
+           5. TAB 2: SIMULASI LAB VIRTUAL KALOR & PERPINDAHAN KALOR
+           ========================================================================= */
+        .lab-box {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #f0f9ff 100%);
+            border: 2px solid #fdba74;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lab-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .ctrl-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.9rem;
+        }
+
+        .ctrl-card label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0.45rem;
+        }
+
+        .ctrl-card select,
+        .ctrl-card input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .ctrl-card select {
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid #94a3b8;
+            font-weight: 700;
+            color: var(--heat-dark);
+            background: #fffaf5;
+        }
+
+        .badge-val {
+            float: right;
+            background: var(--cool-light);
+            color: var(--cool-dark);
+            padding: 0.1rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        .lab-visual-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.3fr;
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+
+        .beaker-stage {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 1rem;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chart-stage {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .lab-btn-row {
+            display: flex;
+            gap: 0.65rem;
+            justify-content: center;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-burner {
+            border: none;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform 0.15s;
+        }
+
+        .btn-burner:active { transform: scale(0.96); }
+        .btn-start { background: var(--heat-primary); color: #ffffff; box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35); }
+        .btn-stop { background: #475569; color: #ffffff; }
+        .btn-reset { background: var(--cool-primary); color: #ffffff; }
+
+        .metrics-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .metric-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .metric-item span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .metric-item strong {
+            display: block;
+            font-size: 1.02rem;
+            color: #0f172a;
+            margin-top: 0.2rem;
+        }
+
+        /* Kartu Perpindahan Kalor (Konduksi, Konveksi, Radiasi + Termos) */
+        .transfer-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .transfer-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--heat-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .anim-box {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 0.65rem;
+            margin: 0.75rem 0;
+            text-align: center;
+        }
+
+        /* Animasi CSS untuk Partikel SVG */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.35; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        @keyframes vibrate {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        @keyframes waveMove {
+            0% { stroke-dashoffset: 36; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .anim-vibrate { animation: vibrate 0.5s infinite ease-in-out; }
+        .anim-wave { stroke-dasharray: 6 6; animation: waveMove 1.4s linear infinite; }
+
+        /* =========================================================================
+           6. TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP
+           ========================================================================= */
+        .ex-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ex-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ex-badge-num {
+            background: var(--heat-primary);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .ex-badge-cat {
+            background: var(--cool-light);
+            color: var(--cool-dark);
+            border: 1px solid var(--cool-border);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        .ex-q {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 1rem;
+            white-space: pre-line;
+        }
+
+        .btn-reveal {
+            background: var(--heat-primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reveal:hover {
+            background: var(--heat-dark);
+        }
+
+        .ex-solution {
+            display: none;
+            margin-top: 1rem;
+            background: #fffaf5;
+            border-left: 4px solid var(--heat-primary);
+            border-radius: 0 12px 12px 0;
+            padding: 1rem 1.2rem;
+            font-size: 0.88rem;
+        }
+
+        .ex-solution.open {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .sol-step {
+            padding-bottom: 0.55rem;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid #fed7aa;
+        }
+
+        .sol-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .sol-key {
+            font-weight: 800;
+            color: var(--heat-dark);
+            display: inline-block;
+            min-width: 95px;
+        }
+
+        /* =========================================================================
+           7. TAB 4: LATIHAN SOAL INTERAKTIF (10 BUTIR)
+           ========================================================================= */
+        .student-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+            background: var(--heat-light);
+            border: 1px solid var(--heat-border);
+            padding: 1rem;
+            border-radius: 14px;
+            margin-bottom: 1.25rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #7c2d12;
+            margin-bottom: 0.3rem;
+        }
+
+        .field-group input {
+            width: 100%;
+            padding: 0.55rem 0.85rem;
+            border-radius: 9px;
+            border: 1px solid #fdba74;
+            font-size: 0.9rem;
+            background: #ffffff;
+        }
+
+        .progress-badge {
+            background: #ffffff;
+            border: 1.5px solid var(--heat-primary);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--heat-dark);
+            text-align: center;
+        }
+
+        .quiz-item {
+            background: #ffffff;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .quiz-item-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--heat-light);
+            color: var(--heat-dark);
+            border: 1px solid var(--heat-border);
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #0f172a;
+            margin-bottom: 0.9rem;
+            white-space: pre-line;
+        }
+
+        .opt-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .opt-choice {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 0.7rem 0.95rem;
+            font-size: 0.88rem;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: all 0.15s ease;
+        }
+
+        .opt-choice:hover:not(:disabled) {
+            background: var(--heat-light);
+            border-color: #fb923c;
+        }
+
+        .opt-choice.selected {
+            background: var(--heat-light);
+            border-color: var(--heat-primary);
+            color: var(--heat-dark);
+            font-weight: 700;
+        }
+
+        .opt-choice.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .opt-choice.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .opt-left-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .letter-tag {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .opt-choice.selected .letter-tag {
+            background: var(--heat-primary);
+            color: #ffffff;
+            border-color: var(--heat-primary);
+        }
+
+        .opt-choice.correct .letter-tag {
+            background: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+
+        .opt-choice.wrong .letter-tag {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger);
+        }
+
+        .quiz-feedback {
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #78350f;
+        }
+
+        .quiz-feedback.is-ok {
+            background: var(--success-bg);
+            border-color: #bbf7d0;
+            color: #14532d;
+        }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(120deg, #9a3412 0%, #ea580c 55%, #0284c7 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-banner.visible {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        .score-card {
+            background: #ffffff;
+            color: var(--heat-dark);
+            padding: 1rem 1.75rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .score-card .big-score {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1.1;
+            display: block;
+        }
+
+        .quiz-footer-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-submit-quiz {
+            background: linear-gradient(90deg, #ea580c, #0284c7);
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-submit-quiz:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-reset-quiz {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .warn-box {
+            display: none;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        /* =========================================================================
+           8. FOOTER, RESPONSIF & PRINT STYLESHEET
+           ========================================================================= */
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 840px) {
+            .grid-3, .lab-controls { grid-template-columns: 1fr; }
+            .grid-2, .curve-grid, .lab-visual-grid { grid-template-columns: 1fr; }
+            .metrics-4 { grid-template-columns: repeat(2, 1fr); }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-box, footer {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            .card, .quiz-item, .ex-card {
+                box-shadow: none !important;
+                border: 1px solid #94a3b8 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================================
+         HEADER & IDENTITAS PENYUSUN
+         ========================================================================= -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">🔥</div>
+                    <div>
+                        <span class="subject-badge">IPA Kelas VII SMP</span>
+                        <h1 class="header-title">Bahan Ajar Interaktif: Kalor dan Perpindahannya</h1>
+                        <p class="teacher-credit">Penyusun: <strong>Ibu Iin Indriyati</strong></p>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()" title="Cetak atau simpan ke PDF">
+                    🖨️ Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <!-- Navigasi 4 Tab Utama -->
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">
+                    📖 1. Materi &amp; Konsep Kalor
+                </button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+                    🧪 2. Simulasi Lab Virtual
+                </button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
+                    💡 3. Contoh &amp; Pembahasan
+                </button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">
+                    ✍️ 4. Latihan Soal (10 Butir)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         KONTEN UTAMA
+         ========================================================================= -->
+    <main class="container">
+
+        <!-- =====================================================================
+             TAB 1: MATERI & KONSEP KALOR
+             ===================================================================== -->
+        <section id="panel-1" class="tab-panel active">
+
+            <!-- 1. Pengertian Kalor & Konversi Satuan -->
+            <div class="card">
+                <span class="pill pill-heat">Konsep Dasar Energi Panas</span>
+                <h2>1. Pengertian Kalor dan Satuan Kalor</h2>
+                <p style="color: #334155; margin-bottom: 1rem;">
+                    <strong>Kalor</strong> adalah salah satu bentuk energi panas yang berpindah dari benda bersuhu tinggi ke benda bersuhu lebih rendah ketika kedua benda bersentuhan. Dalam Sistem Internasional (SI), satuan kalor adalah <strong>Joule (J)</strong>, sedangkan dalam kehidupan sehari-hari dan bidang gizi sering digunakan satuan <strong>kalori (kal)</strong> atau <strong>kilokalori (kkal)</strong>.
+                </p>
+
+                <div class="grid-2">
+                    <div class="callout-heat">
+                        <h3>🔥 Definisi 1 Kalori</h3>
+                        <p style="font-size: 0.88rem;">
+                            <strong>1 kalori</strong> adalah banyaknya kalor yang diperlukan untuk menaikkan suhu <strong>1 gram air murni sebesar 1&deg;C</strong> (tepatnya dari 14,5&deg;C menjadi 15,5&deg;C).
+                        </p>
+                    </div>
+                    <div class="callout-cool">
+                        <h3>⚖️ Kesetaraan Satuan Kalor &amp; Joule</h3>
+                        <div class="formula-box cool-border" style="margin: 0.4rem 0; font-size: 1.05rem;">
+                            1 kalori = 4,2 Joule &nbsp;&nbsp;|&nbsp;&nbsp; 1 Joule = 0,24 kalori<br>
+                            1 kkal = 1.000 kalori = 4.200 Joule
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Pengaruh Kalor terhadap Kenaikan Suhu -->
+            <div class="card">
+                <span class="pill pill-heat">Perubahan Suhu Tanpa Perubahan Wujud</span>
+                <h2>2. Pengaruh Kalor terhadap Kenaikan Suhu Benda</h2>
+                <p style="color: #334155; margin-bottom: 0.85rem;">
+                    Jika suatu benda menyerap kalor dan tidak sedang berubah wujud, suhunya akan naik. Besarnya kalor (<em>Q</em>) yang dibutuhkan sebanding dengan <strong>massa benda (<em>m</em>)</strong>, <strong>kalor jenis zat (<em>c</em>)</strong>, dan <strong>kenaikan suhu (<em>&Delta;T</em>)</strong>.
+                </p>
+
+                <div class="grid-2" style="align-items: center;">
+                    <div>
+                        <div class="formula-box">
+                            Q = m &middot; c &middot; &Delta;T
+                        </div>
+                        <ul class="var-list">
+                            <li><strong>Q</strong> = Banyaknya kalor yang diserap atau dilepas (Joule atau kalori)</li>
+                            <li><strong>m</strong> = Massa benda (kg atau gram)</li>
+                            <li><strong>c</strong> = Kalor jenis zat (J/kg&deg;C atau kal/g&deg;C)</li>
+                            <li><strong>&Delta;T</strong> = Perubahan suhu = T<sub>akhir</sub> &minus; T<sub>awal</sub> (&deg;C)</li>
+                        </ul>
+                    </div>
+
+                    <div class="callout-cool">
+                        <h3>📘 Tabel Kalor Jenis Beberapa Zat</h3>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 0.5rem; background: #fff; border-radius: 8px; overflow: hidden;">
+                            <thead>
+                                <tr style="background: #0284c7; color: #fff;">
+                                    <th style="padding: 0.45rem 0.6rem; text-align: left;">Nama Zat</th>
+                                    <th style="padding: 0.45rem 0.6rem; text-align: right;">J/kg&deg;C</th>
+                                    <th style="padding: 0.45rem 0.6rem; text-align: right;">kal/g&deg;C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 0.4rem 0.6rem; font-weight: 700;">Air</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">4.200</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">1,00</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 0.4rem 0.6rem; font-weight: 700;">Es Batu</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">2.100</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">0,50</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 0.4rem 0.6rem; font-weight: 700;">Minyak Goreng</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">2.000</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">0,48</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.4rem 0.6rem; font-weight: 700;">Besi / Baja</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">450</td>
+                                    <td style="padding: 0.4rem 0.6rem; text-align: right;">0,11</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 0.78rem; margin-top: 0.5rem;">
+                            <em>Catatan:</em> Zat dengan kalor jenis kecil (seperti Besi) lebih cepat panas dibandingkan air.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Pengaruh Kalor terhadap Perubahan Wujud & Grafik Interaktif Q1-Q5 -->
+            <div class="card">
+                <span class="pill pill-cool">Kalor Laten &amp; Grafik Fase</span>
+                <h2>3. Pengaruh Kalor terhadap Perubahan Wujud Zat (Grafik Pemanasan Es &rarr; Uap)</h2>
+                <p style="color: #334155; margin-bottom: 0.75rem;">
+                    Saat zat mengalami <strong>perubahan wujud</strong> (mencair, membeku, menguap, mengembun), kalor yang diserap atau dilepas digunakan untuk mengubah ikatan antarpartikel sehingga <strong>suhu zat tetap (konstan)</strong>. Kalor ini disebut <strong>Kalor Laten</strong>:
+                </p>
+
+                <div class="grid-2" style="margin-bottom: 1rem;">
+                    <div class="callout-cool">
+                        <strong>❄️ Kalor Lebur (Melebur / Membeku):</strong>
+                        <div class="formula-box cool-border" style="margin: 0.4rem 0;">Q = m &middot; L</div>
+                        <span style="font-size: 0.82rem;"><strong>L</strong> = Kalor lebur es = <strong>336.000 J/kg</strong> atau <strong>80 kal/g</strong></span>
+                    </div>
+                    <div class="callout-heat">
+                        <strong>💨 Kalor Uap (Menguap / Mengembun):</strong>
+                        <div class="formula-box" style="margin: 0.4rem 0;">Q = m &middot; U</div>
+                        <span style="font-size: 0.82rem;"><strong>U</strong> = Kalor uap air = <strong>2.260.000 J/kg</strong> atau <strong>540 kal/g</strong></span>
+                    </div>
+                </div>
+
+                <!-- Grafik Interaktif Klik-per-Tahap Q1 sampai Q5 -->
+                <div class="heating-curve-wrap">
+                    <h3 style="margin-bottom: 0.5rem;">📊 Grafik Interaktif Pemanasan Es (&minus;10&deg;C) Menjadi Uap Air (110&deg;C)</h3>
+                    <p style="font-size: 0.82rem; color: #475569; margin-bottom: 0.75rem;">
+                        Klik setiap tombol tahap (<strong>Q<sub>1</sub> hingga Q<sub>5</sub></strong>) di bawah ini untuk melihat posisi pada grafik dan rumus perhitungannya!
+                    </p>
+
+                    <div class="stage-btns">
+                        <button class="stage-btn cool-stage active" id="st-btn-1" onclick="selectCurveStage(1)">Tahap Q₁ (Es Naik Suhu)</button>
+                        <button class="stage-btn cool-stage" id="st-btn-2" onclick="selectCurveStage(2)">Tahap Q₂ (Es Melebur 0°C)</button>
+                        <button class="stage-btn active" id="st-btn-3" onclick="selectCurveStage(3)" style="display:none;"></button>
+                        <button class="stage-btn" id="st-btn-3-real" onclick="selectCurveStage(3)">Tahap Q₃ (Air Naik Suhu)</button>
+                        <button class="stage-btn" id="st-btn-4" onclick="selectCurveStage(4)">Tahap Q₄ (Air Mendidih 100°C)</button>
+                        <button class="stage-btn" id="st-btn-5" onclick="selectCurveStage(5)">Tahap Q₅ (Uap Naik Suhu)</button>
+                    </div>
+
+                    <div class="curve-grid">
+                        <!-- SVG Grafik Suhu vs Kalor -->
+                        <div class="svg-box">
+                            <svg viewBox="0 0 420 250" width="100%" height="235">
+                                <!-- Sumbu Y (Suhu) & Sumbu X (Kalor Q) -->
+                                <line x1="48" y1="20" x2="48" y2="215" stroke="#94a3b8" stroke-width="2" />
+                                <line x1="48" y1="215" x2="400" y2="215" stroke="#94a3b8" stroke-width="2" />
+                                <text x="14" y="25" fill="#e2e8f0" font-size="11" font-weight="bold">T (°C)</text>
+                                <text x="355" y="235" fill="#e2e8f0" font-size="11" font-weight="bold">Kalor (Q)</text>
+
+                                <!-- Garis Bantu Suhu 100°C dan 0°C -->
+                                <line x1="48" y1="65" x2="385" y2="65" stroke="#475569" stroke-dasharray="4 4" />
+                                <text x="12" y="69" fill="#fb923c" font-size="10" font-weight="bold">100°C</text>
+
+                                <line x1="48" y1="165" x2="385" y2="165" stroke="#475569" stroke-dasharray="4 4" />
+                                <text x="22" y="169" fill="#38bdf8" font-size="10" font-weight="bold">0°C</text>
+                                <text x="12" y="202" fill="#7dd3fc" font-size="10">-10°C</text>
+
+                                <!-- Segmen Q1: (-10°C -> 0°C) -->
+                                <line id="seg-1" x1="55" y1="198" x2="95" y2="165" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" style="cursor:pointer;" onclick="selectCurveStage(1)" />
+                                <text x="62" y="176" fill="#38bdf8" font-size="11" font-weight="bold">Q₁</text>
+
+                                <!-- Segmen Q2: Melebur di 0°C -->
+                                <line id="seg-2" x1="95" y1="165" x2="165" y2="165" stroke="#64748b" stroke-width="4" stroke-linecap="round" style="cursor:pointer;" onclick="selectCurveStage(2)" />
+                                <text x="123" y="156" fill="#bae6fd" font-size="11" font-weight="bold">Q₂</text>
+
+                                <!-- Segmen Q3: Air (0°C -> 100°C) -->
+                                <line id="seg-3" x1="165" y1="165" x2="245" y2="65" stroke="#64748b" stroke-width="4" stroke-linecap="round" style="cursor:pointer;" onclick="selectCurveStage(3)" />
+                                <text x="190" y="112" fill="#fed7aa" font-size="11" font-weight="bold">Q₃</text>
+
+                                <!-- Segmen Q4: Menguap di 100°C -->
+                                <line id="seg-4" x1="245" y1="65" x2="345" y2="65" stroke="#64748b" stroke-width="4" stroke-linecap="round" style="cursor:pointer;" onclick="selectCurveStage(4)" />
+                                <text x="288" y="55" fill="#fdba74" font-size="11" font-weight="bold">Q₄</text>
+
+                                <!-- Segmen Q5: Uap (> 100°C) -->
+                                <line id="seg-5" x1="345" y1="65" x2="385" y2="32" stroke="#64748b" stroke-width="4" stroke-linecap="round" style="cursor:pointer;" onclick="selectCurveStage(5)" />
+                                <text x="352" y="42" fill="#fca5a5" font-size="11" font-weight="bold">Q₅</text>
+
+                                <!-- Titik Sudut A, B, C, D, E, F -->
+                                <circle cx="55" cy="198" r="4" fill="#fff" />
+                                <circle cx="95" cy="165" r="4" fill="#fff" />
+                                <circle cx="165" cy="165" r="4" fill="#fff" />
+                                <circle cx="245" cy="65" r="4" fill="#fff" />
+                                <circle cx="345" cy="65" r="4" fill="#fff" />
+                                <circle cx="385" cy="32" r="4" fill="#fff" />
+                            </svg>
+                        </div>
+
+                        <!-- Panel Penjelasan Tahap Aktif -->
+                        <div class="stage-detail-card" id="curve-detail-panel">
+                            <!-- Diisi otomatis via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Asas Black -->
+            <div class="card">
+                <span class="pill pill-teal">Kekekalan Energi Kalor</span>
+                <h2>4. Asas Black (Pencampuran Dua Zat Berbeda Suhu)</h2>
+                <p style="color: #334155; margin-bottom: 0.75rem;">
+                    Menurut ilmuwan Skotlandia <strong>Joseph Black</strong>, apabila dua zat yang suhunya berbeda dicampurkan dalam wadah terisolasi, zat bersuhu tinggi akan melepaskan kalor dan zat bersuhu rendah akan menyerap kalor hingga mencapai <strong>suhu setimbang (T<sub>campuran</sub>)</strong>.
+                </p>
+                <div class="formula-box">
+                    Q<sub>lepas</sub> = Q<sub>terima</sub><br>
+                    m<sub>1</sub> &middot; c<sub>1</sub> &middot; (T<sub>1</sub> &minus; T<sub>c</sub>) = m<sub>2</sub> &middot; c<sub>2</sub> &middot; (T<sub>c</sub> &minus; T<sub>2</sub>)
+                </div>
+                <p style="font-size: 0.84rem; color: #475569;">
+                    Keterangan: <strong>T<sub>1</sub></strong> = suhu benda panas (&deg;C), <strong>T<sub>2</sub></strong> = suhu benda dingin (&deg;C), dan <strong>T<sub>c</sub></strong> = suhu akhir campuran (&deg;C), di mana <strong>T<sub>2</sub> &lt; T<sub>c</sub> &lt; T<sub>1</sub></strong>.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: SIMULASI LAB VIRTUAL KALOR & PERPINDAHAN KALOR
+             ===================================================================== -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULASI 1: PEMANASAN ZAT & GRAFIK SUHU VS WAKTU -->
+            <div class="lab-box">
+                <span class="pill pill-heat">Laboratorium Virtual 1</span>
+                <h2>Simulasi Pemanasan Zat &amp; Grafik Suhu vs Waktu</h2>
+                <p style="font-size: 0.88rem; color: #475569;">
+                    Pilih jenis zat dan massanya, lalu tekan <strong>"Nyalakan Pembakar"</strong> untuk mengamati perubahan suhu, fase wujud zat, serta besar kalor (<em>Q</em>) yang diserap setiap detik!
+                </p>
+
+                <div class="lab-controls">
+                    <div class="ctrl-card">
+                        <label for="sim-substance">1. Pilih Jenis Zat:</label>
+                        <select id="sim-substance" onchange="resetHeatingLab()">
+                            <option value="water">Air Murni (c = 4.200 J/kg°C, T₀ = 25°C)</option>
+                            <option value="oil">Minyak Goreng (c = 2.000 J/kg°C, T₀ = 25°C)</option>
+                            <option value="iron">Besi Padat (c = 450 J/kg°C, T₀ = 25°C)</option>
+                            <option value="ice">Es Batu (T₀ = −10°C → Melebur 0°C → Air)</option>
+                        </select>
+                    </div>
+
+                    <div class="ctrl-card">
+                        <label for="sim-mass">
+                            2. Massa Zat (m):
+                            <span class="badge-val" id="mass-label">200 gram (0,20 kg)</span>
+                        </label>
+                        <input type="range" id="sim-mass" min="100" max="500" step="50" value="200" oninput="resetHeatingLab()">
+                    </div>
+
+                    <div class="ctrl-card">
+                        <label>3. Kontrol Pembakar Bunsen:</label>
+                        <div class="lab-btn-row" style="margin-top: 0.25rem;">
+                            <button class="btn-burner btn-start" id="btn-toggle-burner" onclick="toggleBurner()">🔥 Nyalakan Pembakar</button>
+                            <button class="btn-burner btn-reset" onclick="resetHeatingLab()">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Visual Gelas Kimia & Grafik Real-time -->
+                <div class="lab-visual-grid">
+                    <!-- Gelas Kimia SVG -->
+                    <div class="beaker-stage">
+                        <div style="font-size: 0.78rem; font-weight: 700; color: #94a3b8;">Wadah Eksperimen Pemanasan</div>
+                        <svg id="beaker-svg" viewBox="0 0 220 220" width="210" height="210">
+                            <!-- Kaki Tiga & Kasa -->
+                            <line x1="55" y1="150" x2="40" y2="205" stroke="#64748b" stroke-width="4" />
+                            <line x1="165" y1="150" x2="180" y2="205" stroke="#64748b" stroke-width="4" />
+                            <line x1="48" y1="150" x2="172" y2="150" stroke="#94a3b8" stroke-width="5" />
+
+                            <!-- Pembakar & Nyala Api -->
+                            <rect x="92" y="185" width="36" height="22" rx="4" fill="#475569" />
+                            <path id="burner-flame" d="M 110 153 C 96 168 100 183 110 183 C 120 183 124 168 110 153 Z" fill="#f97316" opacity="0" />
+
+                            <!-- Gelas Kimia (Beaker) -->
+                            <rect x="65" y="55" width="90" height="92" rx="6" fill="rgba(255,255,255,0.08)" stroke="#cbd5e1" stroke-width="3" />
+
+                            <!-- Isi Zat di dalam Gelas -->
+                            <rect id="beaker-content" x="68" y="88" width="84" height="56" rx="3" fill="#38bdf8" />
+
+                            <!-- Gelembung Mendidih (Muncul saat mendidih) -->
+                            <g id="boiling-bubbles" opacity="0">
+                                <circle cx="88" cy="125" r="4" fill="#ffffff" opacity="0.7" />
+                                <circle cx="112" cy="110" r="5" fill="#ffffff" opacity="0.7" />
+                                <circle cx="132" cy="120" r="3.5" fill="#ffffff" opacity="0.7" />
+                            </g>
+
+                            <!-- Termometer Digital di Dalam Gelas -->
+                            <rect x="135" y="25" width="8" height="105" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+                            <rect id="thermo-mercury" x="137" y="95" width="4" height="33" rx="2" fill="#ef4444" />
+                            <circle cx="139" cy="130" r="6" fill="#ef4444" />
+                            <text id="svg-temp-readout" x="110" y="38" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="bold">25,0 °C</text>
+                        </svg>
+                        <div id="phase-status-badge" style="background: rgba(255,255,255,0.12); padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.78rem; font-weight: 700; color: #bae6fd;">
+                            Fase: Cair (Suhu Kamar)
+                        </div>
+                    </div>
+
+                    <!-- Grafik Suhu vs Waktu (Canvas HTML5) -->
+                    <div class="chart-stage">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                            <span style="font-size: 0.82rem; font-weight: 800; color: #0f172a;">Grafik Kenaikan Suhu (&deg;C) terhadap Waktu (detik)</span>
+                            <span style="font-size: 0.74rem; color: #ea580c; font-weight: 700;">Daya Pembakar: 420 Watt (420 J/s)</span>
+                        </div>
+                        <canvas id="heating-canvas" width="520" height="225" style="width: 100%; height: 215px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;"></canvas>
+                    </div>
+                </div>
+
+                <!-- 4 Indikator Real-time -->
+                <div class="metrics-4">
+                    <div class="metric-item">
+                        <span>Waktu Pemanasan (t)</span>
+                        <strong id="metric-time">0 detik</strong>
+                    </div>
+                    <div class="metric-item" style="border-color: #7dd3fc; background: #f0f9ff;">
+                        <span>Suhu Zat Saat Ini (T)</span>
+                        <strong style="color: #0284c7;" id="metric-temp">25,0 &deg;C</strong>
+                    </div>
+                    <div class="metric-item" style="border-color: #fdba74; background: #fff7ed;">
+                        <span>Kalor Diserap (Q)</span>
+                        <strong style="color: #ea580c;" id="metric-q">0 Joule (0 kal)</strong>
+                    </div>
+                    <div class="metric-item">
+                        <span>Status Perubahan</span>
+                        <strong style="font-size: 0.88rem; color: #0d9488;" id="metric-state">Siap Dipanaskan</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULASI 2: TIGA CARA PERPINDAHAN KALOR & TERMOS -->
+            <div class="card">
+                <span class="pill pill-teal">Laboratorium Virtual 2</span>
+                <h2>Tiga Cara Perpindahan Kalor &amp; Prinsip Kerja Termos</h2>
+                <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1.15rem;">
+                    Kalor berpindah dari benda bersuhu tinggi ke benda bersuhu rendah melalui tiga mekanisme berikut:
+                </p>
+
+                <div class="grid-3">
+                    <!-- 1. Konduksi -->
+                    <div class="transfer-card">
+                        <div>
+                            <span class="pill pill-heat">Zat Padat (Logam)</span>
+                            <h3>1. Konduksi (Hantaran)</h3>
+                            <p style="font-size: 0.83rem; color: #475569;">
+                                Perpindahan kalor melalui zat perantara <strong>tanpa disertai perpindahan partikel-partikel zat</strong> tersebut. Partikel hanya bergetar dan menumbuk partikel di sebelahnya.
+                            </p>
+                        </div>
+                        <div class="anim-box">
+                            <svg viewBox="0 0 240 85" width="100%" height="80">
+                                <!-- Api di kiri -->
+                                <path d="M 22 35 C 12 48 16 62 22 62 C 28 62 32 48 22 35 Z" fill="#f97316" />
+                                <!-- Batang Logam & Partikel Bergetar -->
+                                <rect x="35" y="42" width="185" height="16" rx="4" fill="#334155" />
+                                <circle class="anim-vibrate" cx="52" cy="50" r="5" fill="#ef4444" />
+                                <circle class="anim-vibrate" cx="85" cy="50" r="5" fill="#f97316" style="animation-delay:0.1s" />
+                                <circle class="anim-vibrate" cx="118" cy="50" r="5" fill="#f59e0b" style="animation-delay:0.2s" />
+                                <circle class="anim-vibrate" cx="151" cy="50" r="5" fill="#eab308" style="animation-delay:0.3s" />
+                                <circle class="anim-vibrate" cx="184" cy="50" r="5" fill="#38bdf8" style="animation-delay:0.4s" />
+                                <text x="120" y="20" text-anchor="middle" fill="#fed7aa" font-size="10" font-weight="bold">Partikel bergetar di tempat →</text>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #334155;">
+                            <strong>Contoh:</strong> Ujung sendok logam terasa panas saat dipakai mengaduk teh panas. Bahan penghantar baik disebut <em>konduktor</em> (besi, tembaga); penghambat disebut <em>isolator</em> (kayu, plastik).
+                        </p>
+                    </div>
+
+                    <!-- 2. Konveksi -->
+                    <div class="transfer-card">
+                        <div>
+                            <span class="pill pill-cool">Zat Cair &amp; Gas</span>
+                            <h3>2. Konveksi (Aliran)</h3>
+                            <p style="font-size: 0.83rem; color: #475569;">
+                                Perpindahan kalor melalui zat perantara yang <strong>disertai perpindahan partikel-partikel zat</strong> karena perbedaan massa jenis (air panas naik, air dingin turun).
+                            </p>
+                        </div>
+                        <div class="anim-box">
+                            <svg viewBox="0 0 240 85" width="100%" height="80">
+                                <rect x="55" y="15" width="130" height="58" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2" />
+                                <!-- Arus Konveksi Naik (Merah) & Turun (Biru) -->
+                                <path class="anim-wave" d="M 120 65 L 120 24 L 80 24 L 80 62" stroke="#fb923c" stroke-width="2.5" fill="none" />
+                                <path class="anim-wave" d="M 120 65 L 120 24 L 160 24 L 160 62" stroke="#38bdf8" stroke-width="2.5" fill="none" />
+                                <text x="120" y="11" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="bold">Air panas naik, air dingin turun</text>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #334155;">
+                            <strong>Contoh:</strong> Gerakan naik-turun air saat direbus, terjadinya angin darat dan angin laut di pantai, serta cerobong asap pabrik.
+                        </p>
+                    </div>
+
+                    <!-- 3. Radiasi -->
+                    <div class="transfer-card">
+                        <div>
+                            <span class="pill pill-teal">Tanpa Zat Perantara</span>
+                            <h3>3. Radiasi (Pancaran)</h3>
+                            <p style="font-size: 0.83rem; color: #475569;">
+                                Perpindahan kalor dalam bentuk gelombang elektromagnetik <strong>tanpa memerlukan zat perantara (medium)</strong>, sehingga dapat merambat di ruang hampa.
+                            </p>
+                        </div>
+                        <div class="anim-box">
+                            <svg viewBox="0 0 240 85" width="100%" height="80">
+                                <!-- Matahari / Api Unggun -->
+                                <circle cx="42" cy="45" r="18" fill="#f59e0b" />
+                                <!-- Gelombang Radiasi -->
+                                <path class="anim-wave" d="M 70 30 Q 105 22 140 30 T 210 30" stroke="#fb923c" stroke-width="2.5" fill="none" />
+                                <path class="anim-wave" d="M 70 45 Q 105 37 140 45 T 210 45" stroke="#facc15" stroke-width="2.5" fill="none" />
+                                <path class="anim-wave" d="M 70 60 Q 105 52 140 60 T 210 60" stroke="#fb923c" stroke-width="2.5" fill="none" />
+                                <text x="145" y="15" text-anchor="middle" fill="#fef08a" font-size="9.5" font-weight="bold">Pancaran langsung tanpa medium</text>
+                            </svg>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #334155;">
+                            <strong>Contoh:</strong> Panas matahari sampai ke bumi melewati ruang hampa, tubuh terasa hangat di dekat api unggun, dan pakaian hitam cepat kering dijemur.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Prinsip Kerja Termos (Pencegahan 3 Perpindahan Kalor) -->
+                <div class="callout-heat" style="margin-top: 1.25rem;">
+                    <h3>🍶 Penerapan Terpadu: Bagaimana Termos Mencegah Kalor Keluar?</h3>
+                    <div class="grid-3" style="margin-top: 0.6rem; font-size: 0.83rem;">
+                        <div>
+                            <strong>1. Mencegah Konduksi:</strong><br>
+                            Tutup termos dibuat dari bahan <em>isolator</em> (gabus atau plastik) sehingga kalor tidak merambat keluar melalui tutup.
+                        </div>
+                        <div>
+                            <strong>2. Mencegah Konveksi:</strong><br>
+                            Di antara dua dinding kaca termos terdapat <strong>ruang hampa udara (vakum)</strong> sehingga tidak ada partikel udara yang mengalirkan panas.
+                        </div>
+                        <div>
+                            <strong>3. Mencegah Radiasi:</strong><br>
+                            Dinding kaca bagian dalam dilapisi <strong>perak mengilap</strong> untuk memantulkan kembali gelombang radiasi panas ke dalam air.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: CONTOH SOAL & PEMBAHASAN LANGKAH DEMI LANGKAH (5 SOAL)
+             ===================================================================== -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <span class="pill pill-heat">Panduan Penyelesaian Bertahap</span>
+                        <h2>Contoh Soal &amp; Pembahasan Lengkap (5 Contoh Bervariasi)</h2>
+                        <p style="font-size: 0.88rem; color: #475569;">
+                            Klik tombol <strong>"Lihat Pembahasan Langkah demi Langkah"</strong> pada tiap soal untuk mempelajari cara mengerjakannya secara runtut.
+                        </p>
+                    </div>
+                    <button class="btn-reveal" id="btn-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-list">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: LATIHAN SOAL INTERAKTIF (10 BUTIR)
+             ===================================================================== -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-cool">Evaluasi Pemahaman Siswa</span>
+                <h2>Latihan Soal Kalor dan Perpindahannya (10 Butir)</h2>
+                <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1rem;">
+                    Isi identitasmu terlebih dahulu, pilih jawaban yang paling tepat pada seluruh 10 soal, lalu tekan <strong>"Selesai &amp; Lihat Nilai"</strong>.
+                </p>
+
+                <!-- Form Nama & Kelas Siswa -->
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="input-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="input-nama" placeholder="Masukkan nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="input-kelas">Kelas / Nomor Absen:</label>
+                        <input type="text" id="input-kelas" placeholder="Contoh: VII-A / 08">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress">0 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Panel Hasil Skor -->
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span class="subject-badge">Laporan Evaluasi IPA Kelas 7</span>
+                        <h2 style="color: #ffffff; margin-top: 0.35rem;" id="result-predicate">Sangat Memuaskan!</h2>
+                        <p style="font-size: 0.9rem; color: #ffedd5;" id="result-student">Siswa: -</p>
+                        <p style="font-size: 0.86rem; color: #fef08a; margin-top: 0.3rem;" id="result-stats">
+                            Benar: 0 soal | Salah: 0 soal
+                        </p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size: 0.72rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">100</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #475569;">Skala 100</span>
+                    </div>
+                </div>
+
+                <!-- Container 10 Soal -->
+                <div id="quiz-list">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+
+                <div class="warn-box" id="quiz-warn"></div>
+
+                <!-- Tombol Kontrol Quiz -->
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-quiz" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+                    <button class="btn-submit-quiz" id="btn-submit-quiz" onclick="submitQuiz()">🎯 Selesai &amp; Lihat Nilai</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         FOOTER
+         ========================================================================= -->
+    <footer>
+        <div class="container">
+            <p><strong>Bahan Ajar Interaktif: Kalor dan Perpindahannya (IPA Kelas VII SMP)</strong> • Penyusun: <strong>Ibu Iin Indriyati</strong></p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIKA GRAFIK, SIMULASI LAB, CONTOH SOAL & KUIS
+         ========================================================================= -->
+    <script>
+        // =========================================================================
+        // 1. NAVIGASI TAB UTAMA
+        // =========================================================================
+        function switchTab(tabNum) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${tabNum}`).classList.add('active');
+            document.getElementById(`tab-btn-${tabNum}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 2. GRAFIK INTERAKTIF PEMANASAN ES -> UAP (Q1 - Q5)
+        // =========================================================================
+        const curveStagesData = {
+            1: {
+                title: "Tahap Q₁: Kenaikan Suhu Es (−10°C → 0°C)",
+                phase: "Wujud Zat: Padat (Es Batu)",
+                tempInfo: "Suhu naik dari −10°C hingga titik lebur 0°C.",
+                formula: "Q₁ = m · c_es · ΔT",
+                detail: "Kalor yang diserap digunakan untuk menaikkan suhu es batu hingga mencapai titik leburnya (0°C). Kalor jenis es c_es = 2.100 J/kg°C (atau 0,5 kal/g°C)."
+            },
+            2: {
+                title: "Tahap Q₂: Proses Peleburan Es pada Suhu 0°C",
+                phase: "Wujud Zat: Campuran Padat (Es) + Cair (Air)",
+                tempInfo: "Suhu TETAP di 0°C (grafik mendatar).",
+                formula: "Q₂ = m · L",
+                detail: "Seluruh kalor yang diserap digunakan untuk memutus ikatan kristal es agar mencair menjadi air. Tidak terjadi kenaikan suhu selama es belum mencair seluruhnya (L = 336.000 J/kg atau 80 kal/g)."
+            },
+            3: {
+                title: "Tahap Q₃: Kenaikan Suhu Air (0°C → 100°C)",
+                phase: "Wujud Zat: Cair (Air Murni)",
+                tempInfo: "Suhu naik dari 0°C hingga titik didih 100°C.",
+                formula: "Q₃ = m · c_air · ΔT",
+                detail: "Setelah seluruh es menjadi air, kalor kembali menaikkan suhu air hingga mencapai titik didihnya (100°C). Kalor jenis air c_air = 4.200 J/kg°C (atau 1 kal/g°C)."
+            },
+            4: {
+                title: "Tahap Q₄: Proses Pendidihan / Penguapan pada Suhu 100°C",
+                phase: "Wujud Zat: Campuran Cair (Air) + Gas (Uap Air)",
+                tempInfo: "Suhu TETAP di 100°C (grafik mendatar panjang).",
+                formula: "Q₄ = m · U",
+                detail: "Kalor yang diserap digunakan untuk mengubah wujud air cair menjadi gas (uap air). Kalor uap air sangat besar (U = 2.260.000 J/kg atau 540 kal/g) sehingga garis datarnya paling panjang."
+            },
+            5: {
+                title: "Tahap Q₅: Kenaikan Suhu Uap Air (> 100°C)",
+                phase: "Wujud Zat: Gas (Uap Air Panas)",
+                tempInfo: "Suhu uap naik di atas 100°C.",
+                formula: "Q₅ = m · c_uap · ΔT",
+                detail: "Jika pemanasan terus dilanjutkan dalam ruang tertutup setelah seluruh air menguap, suhu uap air akan meningkat kembali."
+            }
+        };
+
+        function selectCurveStage(stageNum) {
+            // Update tombol aktif
+            ['st-btn-1', 'st-btn-2', 'st-btn-3-real', 'st-btn-4', 'st-btn-5'].forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+            const activeBtnId = stageNum === 3 ? 'st-btn-3-real' : `st-btn-${stageNum}`;
+            document.getElementById(activeBtnId).classList.add('active');
+
+            // Highlight segmen garis pada SVG
+            for (let i = 1; i <= 5; i++) {
+                const seg = document.getElementById(`seg-${i}`);
+                if (i === stageNum) {
+                    seg.setAttribute('stroke', i <= 2 ? '#38bdf8' : '#f97316');
+                    seg.setAttribute('stroke-width', '6.5');
+                } else {
+                    seg.setAttribute('stroke', '#64748b');
+                    seg.setAttribute('stroke-width', '4');
+                }
+            }
+
+            // Render detail tahap
+            const info = curveStagesData[stageNum];
+            const panel = document.getElementById('curve-detail-panel');
+            panel.innerHTML = `
+                <span class="pill ${stageNum <= 2 ? 'pill-cool' : 'pill-heat'}">${info.phase}</span>
+                <h3 style="margin-top: 0.25rem;">${info.title}</h3>
+                <p style="font-size: 0.82rem; font-weight: 700; color: #0f172a; margin-bottom: 0.4rem;">🌡️ ${info.tempInfo}</p>
+                <div class="formula-box ${stageNum <= 2 ? 'cool-border' : ''}" style="margin: 0.5rem 0; font-size: 1.08rem;">
+                    ${info.formula}
+                </div>
+                <p style="font-size: 0.84rem; color: #475569; line-height: 1.55;">${info.detail}</p>
+            `;
+        }
+
+        // =========================================================================
+        // 3. SIMULASI LAB VIRTUAL PEMANASAN ZAT & GRAFIK CANVAS
+        // =========================================================================
+        const substancesConfig = {
+            water: { name: "Air Murni", c: 4200, t0: 25, boil: 100, color: "#38bdf8" },
+            oil:   { name: "Minyak Goreng", c: 2000, t0: 25, boil: 180, color: "#facc15" },
+            iron:  { name: "Besi Padat", c: 450, t0: 25, boil: 1538, color: "#94a3b8" },
+            ice:   { name: "Es Batu", c: 2100, t0: -10, boil: 100, color: "#bae6fd" }
+        };
+
+        let labTimer = null;
+        let isBurning = false;
+        let elapsedSeconds = 0;
+        let currentTemp = 25;
+        let totalHeatJoule = 0;
+        let dataPoints = [{ t: 0, temp: 25 }];
+        const BURNER_POWER = 420; // 420 Watt = 420 Joule/detik
+
+        function fmtID(num, dec = 1) {
+            return num.toFixed(dec).replace('.', ',');
+        }
+
+        function resetHeatingLab() {
+            if (labTimer) {
+                clearInterval(labTimer);
+                labTimer = null;
+            }
+            isBurning = false;
+            const btn = document.getElementById('btn-toggle-burner');
+            btn.innerHTML = '🔥 Nyalakan Pembakar';
+            btn.className = 'btn-burner btn-start';
+
+            const subKey = document.getElementById('sim-substance').value;
+            const massGram = parseInt(document.getElementById('sim-mass').value, 10);
+            const massKg = massGram / 1000;
+            document.getElementById('mass-label').textContent = `${massGram} gram (${fmtID(massKg, 2)} kg)`;
+
+            const sub = substancesConfig[subKey];
+            elapsedSeconds = 0;
+            currentTemp = sub.t0;
+            totalHeatJoule = 0;
+            dataPoints = [{ t: 0, temp: currentTemp }];
+
+            document.getElementById('burner-flame').setAttribute('opacity', '0');
+            document.getElementById('boiling-bubbles').setAttribute('opacity', '0');
+            document.getElementById('beaker-content').setAttribute('fill', sub.color);
+
+            updateLabDisplay(subKey, "Siap Dipanaskan");
+            drawHeatingChart();
+        }
+
+        function toggleBurner() {
+            if (isBurning) {
+                isBurning = false;
+                clearInterval(labTimer);
+                labTimer = null;
+                const btn = document.getElementById('btn-toggle-burner');
+                btn.innerHTML = '🔥 Lanjutkan Pemanasan';
+                btn.className = 'btn-burner btn-start';
+                document.getElementById('burner-flame').setAttribute('opacity', '0');
+            } else {
+                isBurning = true;
+                const btn = document.getElementById('btn-toggle-burner');
+                btn.innerHTML = '⏸️ Matikan Pembakar';
+                btn.className = 'btn-burner btn-stop';
+                document.getElementById('burner-flame').setAttribute('opacity', '1');
+
+                labTimer = setInterval(stepHeatingSimulation, 450);
+            }
+        }
+
+        function stepHeatingSimulation() {
+            const subKey = document.getElementById('sim-substance').value;
+            const massKg = parseInt(document.getElementById('sim-mass').value, 10) / 1000;
+            const sub = substancesConfig[subKey];
+
+            // Setiap langkah simulasi mewakili 5 detik pemanasan nyata (5 * 420 J = 2.100 J)
+            const dtStep = 5;
+            const dQ = BURNER_POWER * dtStep;
+            elapsedSeconds += dtStep;
+            totalHeatJoule += dQ;
+
+            let phaseLabel = "Cair";
+
+            if (subKey === 'ice') {
+                // Tahap 1: Es naik dari -10°C ke 0°C
+                const qMeltStart = massKg * 2100 * 10;
+                // Tahap 2: Es melebur di 0°C (L = 336.000 J/kg -> diskalakan agar teramati di kelas)
+                const qMeltEnd = qMeltStart + (massKg * 84000);
+
+                if (totalHeatJoule <= qMeltStart) {
+                    currentTemp = -10 + (totalHeatJoule / (massKg * 2100));
+                    phaseLabel = "Padat (Es Memanas)";
+                    document.getElementById('beaker-content').setAttribute('fill', '#bae6fd');
+                } else if (totalHeatJoule <= qMeltEnd) {
+                    currentTemp = 0;
+                    phaseLabel = "Melebur (Suhu Tetap 0°C)";
+                    document.getElementById('beaker-content').setAttribute('fill', '#7dd3fc');
+                } else {
+                    const qWater = totalHeatJoule - qMeltEnd;
+                    currentTemp = Math.min(100, qWater / (massKg * 4200));
+                    document.getElementById('beaker-content').setAttribute('fill', '#38bdf8');
+                    phaseLabel = currentTemp >= 100 ? "Mendidih (100°C)" : "Cair (Air Memanas)";
+                }
+            } else if (subKey === 'iron') {
+                currentTemp = Math.min(300, sub.t0 + (totalHeatJoule / (massKg * sub.c)));
+                phaseLabel = "Padat (Besi Memanas Cepat)";
+                document.getElementById('beaker-content').setAttribute('fill', currentTemp > 150 ? '#fb923c' : '#94a3b8');
+            } else {
+                currentTemp = Math.min(sub.boil, sub.t0 + (totalHeatJoule / (massKg * sub.c)));
+                phaseLabel = currentTemp >= sub.boil ? `Mendidih (${sub.boil}°C)` : "Cair (Suhu Naik)";
+            }
+
+            // Tampilkan gelembung jika mendidih
+            document.getElementById('boiling-bubbles').setAttribute('opacity', currentTemp >= sub.boil ? '1' : '0');
+
+            dataPoints.push({ t: elapsedSeconds, temp: currentTemp });
+            updateLabDisplay(subKey, phaseLabel);
+            drawHeatingChart();
+
+            // Hentikan otomatis setelah 120 detik agar grafik tetap rapi
+            if (elapsedSeconds >= 120) {
+                toggleBurner();
+            }
+        }
+
+        function updateLabDisplay(subKey, phaseText) {
+            const totalCal = totalHeatJoule * 0.24;
+            document.getElementById('metric-time').textContent = `${elapsedSeconds} detik`;
+            document.getElementById('metric-temp').innerHTML = `${fmtID(currentTemp, 1)} &deg;C`;
+            document.getElementById('metric-q').textContent = `${totalHeatJoule.toLocaleString('id-ID')} J (${Math.round(totalCal).toLocaleString('id-ID')} kal)`;
+            document.getElementById('metric-state').textContent = phaseText;
+
+            document.getElementById('svg-temp-readout').textContent = `${fmtID(currentTemp, 1)} °C`;
+            document.getElementById('phase-status-badge').textContent = `Status: ${phaseText}`;
+
+            // Update tinggi raksa termometer SVG
+            const clamped = Math.max(-10, Math.min(250, currentTemp));
+            const heightPx = 18 + ((clamped + 10) / 260) * 78;
+            const yPos = 128 - heightPx;
+            const mercury = document.getElementById('thermo-mercury');
+            mercury.setAttribute('y', yPos);
+            mercury.setAttribute('height', heightPx);
+        }
+
+        function drawHeatingChart() {
+            const canvas = document.getElementById('heating-canvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const padL = 48, padR = 20, padT = 20, padB = 34;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
+            // Grid & Sumbu
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.font = '11px Segoe UI, sans-serif';
+            ctx.fillStyle = '#475569';
+
+            const maxT = 250;
+            const minT = -20;
+            const maxTime = 120;
+
+            for (let tempTick = 0; tempTick <= 250; tempTick += 50) {
+                const y = padT + plotH - ((tempTick - minT) / (maxT - minT)) * plotH;
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(w - padR, y);
+                ctx.stroke();
+                ctx.fillText(`${tempTick}°`, 10, y + 4);
+            }
+
+            for (let tTick = 0; tTick <= maxTime; tTick += 20) {
+                const x = padL + (tTick / maxTime) * plotW;
+                ctx.beginPath();
+                ctx.moveTo(x, padT);
+                ctx.lineTo(x, padT + plotH);
+                ctx.stroke();
+                ctx.fillText(`${tTick}s`, x - 8, h - 10);
+            }
+
+            // Garis Kurva Data
+            if (dataPoints.length > 0) {
+                ctx.strokeStyle = '#ea580c';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                dataPoints.forEach((pt, index) => {
+                    const x = padL + (pt.t / maxTime) * plotW;
+                    const y = padT + plotH - ((pt.temp - minT) / (maxT - minT)) * plotH;
+                    if (index === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                // Titik terakhir
+                const last = dataPoints[dataPoints.length - 1];
+                const lx = padL + (last.t / maxTime) * plotW;
+                const ly = padT + plotH - ((last.temp - minT) / (maxT - minT)) * plotH;
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.arc(lx, ly, 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // =========================================================================
+        // 4. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP (5 SOAL)
+        // =========================================================================
+        const examplesList = [
+            {
+                num: 1,
+                cat: "Konversi Satuan Kalor & Joule",
+                q: "Sebuah minuman kemasan mencantumkan informasi nilai gizi sebesar 150 kkal (kilokalori). Berapakah besar energi kalor tersebut jika dinyatakan dalam satuan kalori dan satuan Internasional (Joule)? (1 kalori = 4,2 Joule)",
+                dik: "Q = 150 kkal;  1 kkal = 1.000 kalori;  1 kalori = 4,2 Joule",
+                dit: "Besar kalor dalam satuan kalori (kal) dan Joule (J)",
+                rumus: "1 kkal = 1.000 kal   dan   Q (Joule) = Q (kalori) × 4,2",
+                cara: "1. Mengubah kkal ke kalori:\n   Q = 150 × 1.000 kalori = 150.000 kalori.\n2. Mengubah kalori ke Joule:\n   Q = 150.000 × 4,2 Joule = 630.000 Joule (atau 630 kJ)."
+            },
+            {
+                num: 2,
+                cat: "Kalor Kenaikan Suhu (Q = m·c·ΔT)",
+                q: "Ibu memanaskan 2 kg air bersuhu awal 25°C di atas kompor hingga mendidih pada suhu 100°C. Jika kalor jenis air adalah 4.200 J/kg°C, hitunglah banyaknya kalor yang diperlukan air tersebut!",
+                dik: "m = 2 kg;  T₁ = 25°C;  T₂ = 100°C;  ΔT = 100°C − 25°C = 75°C;  c = 4.200 J/kg°C",
+                dit: "Banyaknya kalor yang diperlukan (Q)",
+                rumus: "Q = m · c · ΔT",
+                cara: "Q = 2 kg × 4.200 J/kg°C × 75°C\nQ = 8.400 × 75\nQ = 630.000 Joule (atau 630 kJ)."
+            },
+            {
+                num: 3,
+                cat: "Kalor Perubahan Wujud (Grafik Es → Air)",
+                q: "Sebongkah es bermassa 500 gram (0,5 kg) bersuhu −10°C dipanaskan hingga seluruhnya mencair menjadi air bersuhu 20°C. Jika kalor jenis es = 2.100 J/kg°C, kalor lebur es = 336.000 J/kg, dan kalor jenis air = 4.200 J/kg°C, berapakah total kalor yang dibutuhkan?",
+                dik: "m = 0,5 kg;  c_es = 2.100 J/kg°C;  L = 336.000 J/kg;  c_air = 4.200 J/kg°C",
+                dit: "Kalor total (Q_total = Q₁ + Q₂ + Q₃)",
+                rumus: "Q₁ = m·c_es·ΔT_es   |   Q₂ = m·L   |   Q₃ = m·c_air·ΔT_air",
+                cara: "1. Tahap Q₁ (Es −10°C → 0°C, ΔT = 10°C):\n   Q₁ = 0,5 × 2.100 × 10 = 10.500 J\n2. Tahap Q₂ (Es melebur pada 0°C):\n   Q₂ = 0,5 × 336.000 = 168.000 J\n3. Tahap Q₃ (Air 0°C → 20°C, ΔT = 20°C):\n   Q₃ = 0,5 × 4.200 × 20 = 42.000 J\n4. Kalor Total:\n   Q_total = 10.500 + 168.000 + 42.000 = 220.500 Joule."
+            },
+            {
+                num: 4,
+                cat: "Asas Black (Pencampuran Air Panas & Dingin)",
+                q: "Sebanyak 200 gram air panas bersuhu 80°C dicampurkan dengan 300 gram air dingin bersuhu 30°C dalam sebuah wadah terisolasi. Jika kalor jenis air sama, berapakah suhu akhir campuran air tersebut?",
+                dik: "m₁ = 200 g;  T₁ = 80°C (panas);  m₂ = 300 g;  T₂ = 30°C (dingin);  c₁ = c₂",
+                dit: "Suhu akhir campuran (T_c)",
+                rumus: "Q_lepas = Q_terima   →   m₁ · c · (T₁ − T_c) = m₂ · c · (T_c − T₂)",
+                cara: "Coret nilai c yang sama di kedua ruas:\n200 × (80 − T_c) = 300 × (T_c − 30)   (bagi kedua ruas dengan 100)\n2 × (80 − T_c) = 3 × (T_c − 30)\n160 − 2T_c = 3T_c − 90\n160 + 90 = 3T_c + 2T_c\n250 = 5T_c  →  T_c = 250 / 5 = 50°C."
+            },
+            {
+                num: 5,
+                cat: "Identifikasi Perpindahan Kalor",
+                q: "Perhatikan peristiwa-peristiwa berikut dalam kehidupan sehari-hari:\n(1) Terjadinya angin laut pada siang hari di daerah pesisir pantai.\n(2) Tubuh terasa hangat saat duduk di dekat api unggun.\n(3) Gagang panci logam terasa panas ketika digunakan untuk memasak sayur.\nIdentifikasilah jenis perpindahan kalor pada ketiga peristiwa tersebut beserta penjelasannya!",
+                dik: "Tiga fenomena perpindahan energi panas dalam kehidupan sehari-hari",
+                dit: "Jenis perpindahan kalor (Konduksi, Konveksi, atau Radiasi) pada masing-masing peristiwa",
+                rumus: "Konduksi (zat padat tanpa pindah partikel) | Konveksi (fluida dengan aliran partikel) | Radiasi (tanpa medium)",
+                cara: "• Peristiwa (1) Angin Laut = KONVEKSI, karena udara di atas daratan cepat panas dan naik ke atas, lalu digantikan aliran udara sejuk dari laut.\n• Peristiwa (2) Hangat Api Unggun = RADIASI, karena panas api memancar langsung ke tubuh tanpa melalui aliran udara.\n• Peristiwa (3) Gagang Panci Panas = KONDUKSI, karena kalor merambat melalui bahan logam padat dari dasar panci ke gagangnya."
+            }
+        ];
+
+        function renderExamples() {
+            const container = document.getElementById('examples-list');
+            container.innerHTML = examplesList.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-top">
+                        <span class="ex-badge-num">Contoh Soal #${ex.num}</span>
+                        <span class="ex-badge-cat">${ex.cat}</span>
+                    </div>
+                    <p class="ex-q">${ex.q}</p>
+                    <button class="btn-reveal" id="btn-ex-${idx}" onclick="toggleEx(${idx})">
+                        👁️ Lihat Pembahasan Langkah demi Langkah
+                    </button>
+                    <div class="ex-solution" id="sol-ex-${idx}">
+                        <div class="sol-step"><span class="sol-key">Diketahui:</span> ${ex.dik}</div>
+                        <div class="sol-step"><span class="sol-key">Ditanya:</span> ${ex.dit}</div>
+                        <div class="sol-step"><span class="sol-key">Rumus:</span> <strong>${ex.rumus}</strong></div>
+                        <div class="sol-step" style="white-space: pre-line;"><span class="sol-key">Penyelesaian:</span>\n${ex.cara}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleEx(idx) {
+            const sol = document.getElementById(`sol-ex-${idx}`);
+            const btn = document.getElementById(`btn-ex-${idx}`);
+            sol.classList.toggle('open');
+            btn.textContent = sol.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Lihat Pembahasan Langkah demi Langkah';
+        }
+
+        let allExOpened = false;
+        function toggleAllExamples() {
+            allExOpened = !allExOpened;
+            document.getElementById('btn-all-ex').textContent = allExOpened ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesList.forEach((_, idx) => {
+                const sol = document.getElementById(`sol-ex-${idx}`);
+                const btn = document.getElementById(`btn-ex-${idx}`);
+                if (allExOpened) {
+                    sol.classList.add('open');
+                    btn.textContent = '🙈 Sembunyikan Pembahasan';
+                } else {
+                    sol.classList.remove('open');
+                    btn.textContent = '👁️ Lihat Pembahasan Langkah demi Langkah';
+                }
+            });
+        }
+
+        // =========================================================================
+        // 5. LATIHAN SOAL INTERAKTIF (10 BUTIR)
+        // =========================================================================
+        const quizQuestions = [
+            {
+                id: 1,
+                q: "Energi panas yang berpindah dari benda yang bersuhu lebih tinggi ke benda yang bersuhu lebih rendah ketika kedua benda bersentuhan disebut...",
+                opts: ["Suhu", "Kalor", "Pemuaian", "Kapasitas ruang"],
+                ans: 1,
+                exp: "Kalor adalah energi panas yang berpindah akibat adanya perbedaan suhu antara dua benda."
+            },
+            {
+                id: 2,
+                q: "Jika 1 kalori setara dengan 4,2 Joule, maka energi kalor sebesar 500 kalori setara dengan...",
+                opts: ["120 Joule", "1.050 Joule", "2.100 Joule", "4.200 Joule"],
+                ans: 2,
+                exp: "Q = 500 kalori × 4,2 Joule/kalori = 2.100 Joule."
+            },
+            {
+                id: 3,
+                q: "Sebanyak 1 kg air dipanaskan sehingga suhunya naik dari 30°C menjadi 80°C. Jika kalor jenis air 4.200 J/kg°C, banyaknya kalor yang diserap air tersebut adalah...",
+                opts: ["126.000 Joule", "210.000 Joule", "336.000 Joule", "420.000 Joule"],
+                ans: 1,
+                exp: "Diketahui m = 1 kg, c = 4.200 J/kg°C, ΔT = 80°C − 30°C = 50°C. Maka Q = m·c·ΔT = 1 × 4.200 × 50 = 210.000 Joule."
+            },
+            {
+                id: 4,
+                q: "Logam besi (c = 450 J/kg°C) dan air (c = 4.200 J/kg°C) dengan massa yang sama dipanaskan menggunakan pembakar yang sama selama 3 menit. Pernyataan yang tepat adalah...",
+                opts: [
+                    "Suhu air naik lebih cepat daripada besi karena kalor jenis air besar",
+                    "Suhu besi naik jauh lebih cepat daripada air karena kalor jenis besi lebih kecil",
+                    "Kenaikan suhu besi dan air sama besar",
+                    "Besi tidak menyerap kalor dari pembakar"
+                ],
+                ans: 1,
+                exp: "Semakin kecil kalor jenis (c) suatu zat, semakin kecil kalor yang dibutuhkan untuk menaikkan suhunya sebesar 1°C sehingga suhunya naik lebih cepat."
+            },
+            {
+                id: 5,
+                q: "Pada grafik pemanasan es menjadi air, ketika es tepat berada pada suhu 0°C dan sedang mencair seluruhnya, suhu es tidak mengalami kenaikan meskipun terus dipanaskan. Hal ini terjadi karena kalor yang diserap digunakan untuk...",
+                opts: [
+                    "Menaikkan massa jenis es",
+                    "Mengubah wujud padat (es) menjadi cair (air) dengan memutus ikatan partikel",
+                    "Mengurangi massa es menjadi nol",
+                    "Mendinginkan wadah di sekitar es"
+                ],
+                ans: 1,
+                exp: "Pada saat perubahan wujud (melebur di titik lebur 0°C), kalor laten (Q = m·L) digunakan untuk mengubah susunan partikel dari padat ke cair sehingga suhu tetap konstan."
+            },
+            {
+                id: 6,
+                q: "Berapakah kalor yang diperlukan untuk meleburkan 2 kg es bersuhu 0°C menjadi air bersuhu 0°C jika diketahui kalor lebur es adalah 336.000 J/kg?",
+                opts: ["168.000 Joule", "336.000 Joule", "672.000 Joule", "840.000 Joule"],
+                ans: 2,
+                exp: "Menggunakan rumus kalor lebur Q = m · L = 2 kg × 336.000 J/kg = 672.000 Joule."
+            },
+            {
+                id: 7,
+                q: "Air panas bermassa 100 gram bersuhu 90°C dicampurkan dengan 100 gram air dingin bersuhu 30°C. Karena massa dan kalor jenis kedua air sama, suhu akhir campuran tersebut adalah...",
+                opts: ["45°C", "50°C", "60°C", "75°C"],
+                ans: 2,
+                exp: "Sesuai Asas Black (Q_lepas = Q_terima), untuk dua air bermassa sama: T_c = (90°C + 30°C) / 2 = 60°C."
+            },
+            {
+                id: 8,
+                q: "Perpindahan kalor yang terjadi melalui zat perantara tanpa disertai perpindahan partikel-partikel zat perantara tersebut disebut...",
+                opts: ["Konduksi", "Konveksi", "Radiasi", "Isolasi"],
+                ans: 0,
+                exp: "Konduksi adalah hantaran kalor melalui zat padat (terutama logam) di mana partikel hanya bergetar di tempat tanpa berpindah."
+            },
+            {
+                id: 9,
+                q: "Panas sinar matahari dapat sampai ke permukaan bumi meskipun melewati ruang angkasa yang hampa udara. Peristiwa ini membuktikan bahwa perpindahan kalor secara radiasi...",
+                opts: [
+                    "Memerlukan udara sebagai medium perantara",
+                    "Tidak memerlukan zat perantara (medium)",
+                    "Hanya terjadi pada benda berwarna putih",
+                    "Sama dengan perpindahan kalor secara konveksi"
+                ],
+                ans: 1,
+                exp: "Radiasi adalah pancaran gelombang elektromagnetik pembawa energi panas yang dapat merambat tanpa zat perantara (termasuk di ruang vakum)."
+            },
+            {
+                id: 10,
+                q: "Dinding kaca bagian dalam pada termos air panas dilapisi cairan perak yang mengilap dengan tujuan utama untuk...",
+                opts: [
+                    "Mencegah perpindahan kalor secara konduksi melalui tutup",
+                    "Menyerap seluruh panas air agar cepat dingin",
+                    "Memantulkan kembali gelombang radiasi panas agar tidak keluar dari termos",
+                    "Menghilangkan tekanan udara di dalam botol"
+                ],
+                ans: 2,
+                exp: "Permukaan mengilap seperti cermin perak merupakan pemantul radiasi kalor yang baik sehingga panas air tetap terjaga di dalam termos."
+            }
+        ];
+
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let quizSubmitted = false;
+
+        function renderQuiz() {
+            const listEl = document.getElementById('quiz-list');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            listEl.innerHTML = quizQuestions.map((item, qIdx) => {
+                const chosen = userAnswers[qIdx];
+
+                return `
+                    <div class="quiz-item" id="q-item-${qIdx}">
+                        <div class="quiz-item-head">
+                            <span class="quiz-num">${item.id}</span>
+                            <span style="font-size: 0.76rem; font-weight: 700; color: #64748b;">Soal Nomor ${item.id}</span>
+                        </div>
+                        <p class="quiz-question">${item.q}</p>
+                        <div class="opt-stack">
+                            ${item.opts.map((optText, oIdx) => {
+                                let cls = "opt-choice";
+                                let statusBadge = "";
+
+                                if (!quizSubmitted) {
+                                    if (chosen === oIdx) cls += " selected";
+                                } else {
+                                    if (oIdx === item.ans) {
+                                        cls += " correct";
+                                        statusBadge = "✅ Benar";
+                                    } else if (chosen === oIdx && chosen !== item.ans) {
+                                        cls += " wrong";
+                                        statusBadge = "❌ Pilihanmu";
+                                    }
+                                }
+
+                                return `
+                                    <button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizSubmitted ? 'disabled' : ''}>
+                                        <span class="opt-left-wrap">
+                                            <span class="letter-tag">${letters[oIdx]}</span>
+                                            <span>${optText}</span>
+                                        </span>
+                                        ${statusBadge ? `<span style="font-size: 0.78rem; font-weight: 800; white-space: nowrap;">${statusBadge}</span>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${quizSubmitted ? `
+                            <div class="quiz-feedback ${chosen === item.ans ? 'is-ok' : ''}">
+                                <strong>${chosen === item.ans ? '🎉 Jawaban Tepat!' : `💡 Kunci Jawaban: ${letters[item.ans]} • Pembahasan:`}</strong><br>
+                                ${item.exp}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const count = userAnswers.filter(x => x !== null).length;
+            document.getElementById('quiz-progress').textContent = `${count} / 10`;
+        }
+
+        function pickOption(qIdx, oIdx) {
+            if (quizSubmitted) return;
+            userAnswers[qIdx] = oIdx;
+            document.getElementById('quiz-warn').style.display = 'none';
+            renderQuiz();
+        }
+
+        function submitQuiz() {
+            const firstEmpty = userAnswers.findIndex(x => x === null);
+            if (firstEmpty !== -1) {
+                const warnEl = document.getElementById('quiz-warn');
+                warnEl.style.display = 'block';
+                warnEl.textContent = `⚠️ Soal nomor ${firstEmpty + 1} belum dijawab. Silakan jawab seluruh 10 soal terlebih dahulu!`;
+                const target = document.getElementById(`q-item-${firstEmpty}`);
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.style.borderColor = '#ea580c';
+                setTimeout(() => { target.style.borderColor = '#e2e8f0'; }, 2000);
+                return;
+            }
+
+            quizSubmitted = true;
+            let correctTotal = 0;
+            quizQuestions.forEach((item, idx) => {
+                if (userAnswers[idx] === item.ans) correctTotal++;
+            });
+
+            const wrongTotal = quizQuestions.length - correctTotal;
+            const score = correctTotal * 10;
+
+            const namaSiswa = document.getElementById('input-nama').value.trim() || 'Siswa Kelas 7';
+            const kelasSiswa = document.getElementById('input-kelas').value.trim() || '-';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-student').textContent = `Nama: ${namaSiswa}  |  Kelas/Absen: ${kelasSiswa}`;
+            document.getElementById('result-stats').textContent = `✅ Jawaban Benar: ${correctTotal} soal   •   ❌ Jawaban Salah: ${wrongTotal} soal`;
+
+            let predicate = 'Terus Semangat Belajar!';
+            if (score >= 90) predicate = '🏆 Istimewa (Sangat Memuaskan)!';
+            else if (score >= 75) predicate = '🌟 Bagus Sekali (Tuntas)!';
+            else if (score >= 60) predicate = '📘 Cukup Baik!';
+
+            document.getElementById('result-predicate').textContent = predicate;
+            document.getElementById('result-banner').classList.add('visible');
+            document.getElementById('btn-submit-quiz').disabled = true;
+
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('result-banner').classList.remove('visible');
+            document.getElementById('quiz-warn').style.display = 'none';
+            document.getElementById('btn-submit-quiz').disabled = false;
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 6. INISIALISASI HALAMAN SAAT DIMUAT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            selectCurveStage(1);
+            resetHeatingLab();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
